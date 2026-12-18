@@ -45,6 +45,11 @@ def main(argv: list[str] | None = None) -> int:
         from .submit import run_cli
 
         return run_cli(argv[1:])
+    if argv and argv[0] == "mcp":
+        from .mcp_server import main as mcp_main
+
+        mcp_main()
+        return 0
     ap = argparse.ArgumentParser(
         prog="formscout",
         description="Find contact pages and forms across a list of domains.",

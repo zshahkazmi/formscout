@@ -56,5 +56,18 @@ class TestMcpTools(unittest.TestCase):
         self.assertEqual(r["domain"], "x.example")
 
 
+
+class TestMcpSubcommandDispatch(unittest.TestCase):
+    """`formscout mcp` must reach the MCP server entry point."""
+
+    def test_mcp_subcommand_dispatches(self):
+        from formscout.__main__ import main as cli_main
+
+        with patch("formscout.mcp_server.main") as mock_main:
+            rc = cli_main(["mcp"])
+        self.assertEqual(rc, 0)
+        mock_main.assert_called_once_with()
+
+
 if __name__ == "__main__":
     unittest.main()

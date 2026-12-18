@@ -1,5 +1,7 @@
 # formscout
 
+<!-- mcp-name: io.github.zshahkazmi/formscout -->
+
 **Find contact pages and forms across hundreds of domains — as a CLI, or as an MCP server your AI assistant can call.**
 
 Give it a list of domains. Get back a CSV: the contact page URL, whether it has a form, what the form asks for, any emails/phone numbers on the page, and obstacles (`password-gated`, `unreachable`, `bot-challenge`). The boring discovery half of outreach, automated — so the human half (the actual message) stays human.
@@ -8,13 +10,20 @@ Give it a list of domains. Get back a CSV: the contact page URL, whether it has 
 
 formscout ships an [MCP](https://modelcontextprotocol.io) server, so AI clients can find contact forms and audit business websites for you. It is read-only and plain-HTTP: it finds and audits, it never submits a form.
 
-Install (from git for now; PyPI release coming):
+No install needed with [uv](https://docs.astral.sh/uv/) — `uvx` fetches and runs it:
 
 ```bash
-pip install "formscout[mcp] @ git+https://github.com/zshahkazmi/formscout.git"
+uvx formscout mcp
 ```
 
-Once it is on PyPI this becomes simply `pip install "formscout[mcp]"`.
+Or install it properly:
+
+```bash
+pip install formscout
+formscout mcp
+```
+
+(Installing from git also works: `pip install "formscout @ git+https://github.com/zshahkazmi/formscout.git"`.)
 
 **Claude Desktop** — add to `claude_desktop_config.json`:
 
@@ -22,7 +31,8 @@ Once it is on PyPI this becomes simply `pip install "formscout[mcp]"`.
 {
   "mcpServers": {
     "formscout": {
-      "command": "formscout-mcp"
+      "command": "uvx",
+      "args": ["formscout", "mcp"]
     }
   }
 }
@@ -34,7 +44,8 @@ Once it is on PyPI this becomes simply `pip install "formscout[mcp]"`.
 {
   "mcpServers": {
     "formscout": {
-      "command": "formscout-mcp"
+      "command": "uvx",
+      "args": ["formscout", "mcp"]
     }
   }
 }

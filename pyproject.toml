@@ -20,12 +20,15 @@ classifiers = [
 dependencies = [
     "requests>=2.28",
     "beautifulsoup4>=4.11",
+    # MCP server for Claude Desktop / Cursor / other AI clients.
+    # Core (not an extra) so `uvx formscout mcp` works one-click.
+    # Pinned <2: the 2.x SDK renamed FastMCP to MCPServer.
+    "mcp>=1.2,<2",
 ]
 
 [project.optional-dependencies]
-# MCP server for Claude Desktop / Cursor / other AI clients.
-# Pinned <2: the 2.x SDK renamed FastMCP to MCPServer.
-mcp = ["mcp>=1.2,<2"]
+# Kept for backwards compatibility; mcp is a core dependency now.
+mcp = []
 # Browser submit engine (`formscout submit`).
 browser = ["playwright>=1.40", "pyyaml>=6.0"]
 
