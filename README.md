@@ -7,7 +7,7 @@ Give it a list of domains. Get back a CSV: the contact page URL, whether it has 
 ## Install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/formscout.git
+git clone https://github.com/zshahkazmi/formscout.git
 cd formscout
 pip install -r requirements.txt
 ```
