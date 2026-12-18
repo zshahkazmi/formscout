@@ -7,5 +7,5 @@ dead sites) for each one. `formscout submit` goes one step further and
 sends your message through each site's own contact form.
 """
 
-__version__ = "0.2.0"
-__all__ = ["discover", "submit"]
+__version__ = "0.3.0"
+__all__ = ["discover", "submit", "audit"]

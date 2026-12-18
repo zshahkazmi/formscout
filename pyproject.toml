@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "formscout"
+dynamic = ["version"]
+description = "Find contact pages and forms across hundreds of domains — CLI + MCP server for AI clients, with responsible-automation safeguards"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Zaigham Abbas" }]
+keywords = ["web-scraping", "lead-generation", "contact-form", "outreach",
+            "mcp", "mcp-server", "automation", "website-audit"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = [
+    "requests>=2.28",
+    "beautifulsoup4>=4.11",
+]
+
+[project.optional-dependencies]
+# MCP server for Claude Desktop / Cursor / other AI clients.
+# Pinned <2: the 2.x SDK renamed FastMCP to MCPServer.
+mcp = ["mcp>=1.2,<2"]
+# Browser submit engine (`formscout submit`).
+browser = ["playwright>=1.40", "pyyaml>=6.0"]
+
+[project.scripts]
+formscout = "formscout.__main__:main"
+formscout-mcp = "formscout.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/zshahkazmi/formscout"
+Repository = "https://github.com/zshahkazmi/formscout"
+Issues = "https://github.com/zshahkazmi/formscout/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "formscout.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["formscout*"]

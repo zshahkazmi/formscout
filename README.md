@@ -1,15 +1,70 @@
 # formscout
 
-Find contact pages and forms across hundreds of domains — built for cold outreach at scale.
+**Find contact pages and forms across hundreds of domains — as a CLI, or as an MCP server your AI assistant can call.**
 
 Give it a list of domains. Get back a CSV: the contact page URL, whether it has a form, what the form asks for, any emails/phone numbers on the page, and obstacles (`password-gated`, `unreachable`, `bot-challenge`). The boring discovery half of outreach, automated — so the human half (the actual message) stays human.
+
+## Use it from Claude / Cursor (MCP server)
+
+formscout ships an [MCP](https://modelcontextprotocol.io) server, so AI clients can find contact forms and audit business websites for you. It is read-only and plain-HTTP: it finds and audits, it never submits a form.
+
+Install (from git for now; PyPI release coming):
+
+```bash
+pip install "formscout[mcp] @ git+https://github.com/zshahkazmi/formscout.git"
+```
+
+Once it is on PyPI this becomes simply `pip install "formscout[mcp]"`.
+
+**Claude Desktop** — add to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "formscout": {
+      "command": "formscout-mcp"
+    }
+  }
+}
+```
+
+**Cursor** — add to `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "formscout": {
+      "command": "formscout-mcp"
+    }
+  }
+}
+```
+
+Then just ask:
+
+> "Find contact forms for these 20 businesses: …"
+>
+> "Audit this garage website for booking and pricing gaps: example-garage.co.uk"
+>
+> "Which of these agency sites have no contact form and no visible email?"
+
+| Tool | What it does |
+|---|---|
+| `find_contact_form(domain)` | Contact page URL, form detected + fields it asks for, visible emails/phones, obstacles |
+| `scan_domains(domains)` | The same for up to 50 domains at once, politely, with a summary |
+| `audit_website(domain)` | Conversion audit: HTTPS, contact page/form, email/phone, booking link, pricing page, social links — plus a plain-language `gaps` list |
+
+Detection is heuristic and plain-HTTP (no browser, no screenshots): "no form found" means *no form detected*, not *no form exists* — JavaScript-rendered forms can be missed.
+
+## CLI
 
 ## Install
 
 ```bash
 git clone https://github.com/zshahkazmi/formscout.git
 cd formscout
-pip install -r requirements.txt
+pip install .
+# or, without installing: pip install -r requirements.txt
 ```
 
 Requires Python 3.9+.
